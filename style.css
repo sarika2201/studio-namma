@@ -1,0 +1,746 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease;
+}
+
+html,body{
+    width: 100%;
+    height: 100%;
+    
+}
+
+@font-face{
+    font-family: "GT Pressura";
+    src: url(GTPressura.ttf);
+    font-family: "Mixtape";
+    src: url(Mixtape-NormalSemiBold.otf);
+}
+
+body{
+    background-color: #fff;
+}
+
+body.dark{
+    background-color: #111;
+}
+
+body.dark .home,
+body.dark .page1,
+body.dark main{
+    background-color: #111;
+}
+/* header{
+    height: 10%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 30px;
+    background-color: #E4E4E4;
+    text-transform: uppercase;
+    font-family: "GT Pressura";
+    position: fixed;
+} */
+
+
+header{
+    height:80px;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0px 30px;
+    background-color: #E4E4E4;
+    text-transform: uppercase;
+    font-family: "GT Pressura";
+}
+
+.home{
+    min-height:calc(100vh - 80px);
+    margin-top:80px;
+}
+
+.left{
+    height: 100%;
+    width: 50%;
+    display: flex;
+    align-items: center; 
+    justify-content: start;   
+    gap: 150px;
+}
+.right{
+    height: 100%;
+    width: 50%;
+    display: flex;
+    align-items: center; 
+    justify-content: space-around;
+    gap: 10px;   
+}
+
+.overlay-container{
+    height: 150%;
+    width: 200%;
+    position: fixed;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.overlay{
+    /*height: 100%;
+    width: 200%;
+    background-color: black;
+    position: absolute;
+    left: -50%;
+    top: -120%;
+    z-index: 1;
+    transition: cubic-bezier(.05, .78, .9, .59) 0.4s;*/
+
+    position: fixed;
+    top: -120%;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #f5f2ea;
+    z-index: 100;
+    transition:
+    top 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    padding: 120px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu-content{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.menu-left,
+.menu-right{
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-left h1,
+.menu-right h1{
+    font-family: "Mixtape";
+    font-size: 8vw;
+    line-height: 0.9;
+    cursor: pointer;
+
+    transition:
+    transform 0.4s ease,
+    opacity 0.4s ease;
+}
+
+.menu-left h1:hover,
+.menu-right h1:hover{
+    transform: translateX(15px);
+    opacity: 0.7;
+}
+
+.menu-footer{
+    font-family: "GT Pressura";
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+.line{
+    position: relative;
+}
+
+.line::before{
+    content: "";
+    position: absolute;
+    height: 2px;
+    width: 0%;
+    bottom: -5px;
+    transition: all ease 0.4s;
+    background-color: black;
+}
+
+.line:hover::before{
+    width: 100%;
+}
+
+.menu-p{
+    position: relative;
+}
+
+.video-container{
+    position: fixed;
+    height: 300px;
+    width: 250px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.video-container video{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+}
+
+.hero{
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  transition: all 0.5s ease;
+}
+
+.hero h1{
+    font-family: "Mixtape";
+    font-size:9vw;
+    line-height:0.8;
+    font-weight:400;
+    letter-spacing: 1px;
+    text-transform:uppercase;
+    transition:
+    color 0.5s ease,
+    transform 0.5s ease,
+    opacity 0.5s ease;
+}
+
+#theme-toggle{
+    font-family: "GT Pressura";
+  background:none;
+  border:none;
+  text-transform:uppercase;
+  cursor:pointer;
+  color:#111;
+  font-size: 15px;
+}
+
+/*body.dark{
+  background:#111;
+  color:#f7f3eb;
+}
+
+body.dark #theme-toggle{
+  color:#f7f3eb;
+}*/
+
+body.dark{
+    background: #111;
+    color: #f5f2ea;
+}
+
+body.dark header{
+    background: #111;
+}
+
+body.dark .overlay{
+    background: #111;
+}
+
+body.dark .line::before{
+    background: #f5f2ea;
+}
+
+body.dark #theme-toggle{
+    color: #f5f2ea;
+}
+
+body.dark .menu-left h1,
+body.dark .menu-right h1{
+    color: #f5f2ea;
+}
+
+body.dark .menu-footer{
+    color: #f5f2ea;
+}
+
+/*.hero{
+    transition: all 0.5s ease;
+}*/
+
+body.menu-open .hero{
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.talk-overlay{
+    position: fixed;
+    top: -120%;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #f5f2ea;
+    z-index: 999;
+    padding: 120px 70px;
+    transition:
+    top 1s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+}
+
+body.dark .talk-overlay{
+    background: #111;
+    color: #f5f2ea;
+}
+
+.talk-content{
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.talk-heading h1{
+    font-family: "Mixtape";
+    font-size: 9vw;
+    line-height: 0.85;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(80px);
+    transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+.talk-overlay.active .talk-heading h1{
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.talk-close{
+    position: absolute;
+    top: 40px;
+    right: 50px;
+    font-family: "GT Pressura";
+    font-size: 14px;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+.talk-form{
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition:
+    opacity 1s ease 0.3s,
+    transform 1s ease 0.3s;
+}
+
+.talk-overlay.active .talk-form{
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.form-row{
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding-bottom: 20px;
+}
+
+body.dark .form-row{
+    border-color: rgba(255,255,255,0.1);
+}
+
+.form-row span{
+    width: 120px;
+    font-family: "GT Pressura";
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.form-row input,
+.form-row textarea{
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: "Mixtape";
+    font-size: 4vw;
+    text-transform: uppercase;
+    color: inherit;
+}
+
+.form-row textarea{
+    resize: none;
+    height: 120px;
+}
+
+.form-row input::placeholder,
+.form-row textarea::placeholder{
+    color: rgba(0,0,0,0.2);
+}
+
+body.dark .form-row input::placeholder,
+body.dark .form-row textarea::placeholder{
+    color: rgba(255,255,255,0.2);
+}
+
+.talk-overlay{
+    position: fixed;
+    top: -120%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #f5f2ea;
+    z-index: 999;
+    transition:
+    top 1s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+}
+
+body.dark .talk-overlay{
+    background: #111;
+    color: #f5f2ea;
+}
+
+.talk-content{
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.talk-heading h1{
+    font-family: "Mixtape";
+    font-size: 8vw;
+    line-height: 0.85;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+.talk-overlay.active .talk-heading h1{
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.talk-close{
+    position: absolute;
+    top: 40px;
+    right: 50px;
+    font-family: "GT Pressura";
+    font-size: 14px;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+.talk-form{
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition:
+    opacity 1s ease 0.3s,
+    transform 1s ease 0.3s;
+}
+
+.talk-overlay.active .talk-form{
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.form-row{
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    padding-bottom: 20px;
+}
+
+body.dark .form-row{
+    border-color: rgba(255,255,255,0.1);
+}
+
+.form-row span{
+    width: 120px;
+    font-family: "GT Pressura";
+    font-size: 30px;
+    letter-spacing: 3px;
+}
+
+.form-row input,
+.form-row textarea{
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-family: "Mixtape";
+    font-size: 2vw;
+    text-transform: uppercase;
+    color: inherit;
+}
+
+
+.form-row input::placeholder,
+.form-row textarea::placeholder{
+    color: rgba(0,0,0,0.2);
+}
+
+body.dark .form-row input::placeholder,
+body.dark .form-row textarea::placeholder{
+    color: rgba(255,255,255,0.2);
+}
+
+main{
+    width:100%;
+    position:relative;
+    overflow:hidden;
+}
+
+.playground-section{
+    width:100%;
+    min-height:100vh;
+
+    background:#fff;
+
+    padding-top:150px;
+    padding-left:20px;
+    padding-right:20px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.selected-projects{
+    font-family:"GT Pressura";
+    font-size:20px;
+    letter-spacing:4px;
+
+    margin-bottom:120px;
+}
+
+.playground-wrapper{
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+#playground-title{
+    font-family:"Mixtape";
+    font-size:7vw;
+    line-height:.8;
+    text-transform:uppercase;
+    cursor:pointer;
+}
+
+.portfolio-tag{
+    position:absolute;
+
+    background:#1c27ff;
+    color:white;
+
+    padding:12px 28px;
+
+    border-radius:18px;
+
+    font-family:"GT Pressura";
+    font-size:30px;
+    font-weight:600;
+
+    transform:rotate(-6deg);
+
+    opacity:0;
+
+    transition:.35s ease;
+
+    pointer-events:none;
+
+    left:58%;
+    top:40%;
+}
+
+.page1{
+    width: 100%;
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+    padding: 120px 80px;
+
+    background: white;
+}
+
+.project-box{
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.project-box::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0,0,0,0);
+
+    transition: .4s ease;
+}
+
+.project-box:hover::after{
+    background: rgba(0,0,0,.25);
+}
+
+.project-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    transition:
+        transform .6s ease,
+        filter .4s ease;
+}
+
+.project-box:hover img{
+    transform: scale(1.05);
+    filter: blur(4px);
+}
+
+/* Hover rectangle */
+
+.hover-preview{
+    position: fixed;
+
+    width: 320px;
+    height: 220px;
+
+    pointer-events: none;
+    z-index: 999;
+
+    opacity: 0;
+
+    transform: translate(-50%, -50%) rotate(-8deg);
+
+    transition:
+        opacity .3s ease,
+        transform .3s ease;
+
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.hover-preview img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* .box img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+} */
+
+/* .home{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+    padding:0 5vw;
+} */
+/* ================= HOME SECTION ================= */
+
+.home{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+}
+
+.home-intro{
+    font-family:"Mixtape";
+    font-size:5vw;
+    line-height:0.88;
+    font-weight:400;
+    text-transform:uppercase;
+    max-width:1400px;
+    position:relative;
+    z-index:10;
+}
+
+.hover-word{
+    position:relative;
+    display:inline-block;
+    border-bottom:4px solid #111;
+    cursor:pointer;
+}
+
+/* ================= FLOATING IMAGES ================= */
+
+.floating-images{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:999;
+}
+
+.floating-images img{
+    position: fixed;
+    width: 280px;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
+
+    opacity: 0;
+
+    transition:
+        opacity .25s ease,
+        transform .35s ease,
+        left .15s linear,
+        top .15s linear;
+}
+
+/* Stack Effect */
+
+.floating-images img:nth-child(1){
+    z-index:1;
+}
+
+.floating-images img:nth-child(2){
+    z-index:2;
+}
+
+.floating-images img:nth-child(3){
+    z-index:3;
+}
+
+/* ================= DARK MODE ================= */
+
+body.dark .hover-word{
+    border-color:#f5f2ea;
+}
